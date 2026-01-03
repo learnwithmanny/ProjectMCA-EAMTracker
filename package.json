@@ -1,0 +1,21 @@
+{
+  "name": "eam-azure-app",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Enterprise Asset Management on Azure App Service with Entra ID and Azure SQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "helmet": "^7.1.0",
+    "mssql": "^10.0.2",
+    "openid-client": "5.6.5",
+    "uuid": "^9.0.1"
+  }
+}

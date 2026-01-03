@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EAM – Users</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="topnav">
+    <h1>EAM – Users</h1>
+    <nav>
+      <a href="/app/">Dashboard</a>
+      <a href="/app/assets.html">Assets</a>
+      <a href="/app/users.html">Users</a>
+      <a href="/auth/logout">Logout</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div id="banner" class="hint"></div>
+
+  <section>
+    <h3>Add / Update User</h3>
+    <form id="addUser" class="inline">
+      <input name="FullName" placeholder="Full name">
+      <input name="Email" placeholder="Email" required>
+      <select name="Role">
+        <option>Employee</option><option>Manager</option><option>Admin</option>
+      </select>
+      <button class="btn" type="submit">Save</button>
+    </form>
+    <p class="hint">Pre-add a user by email. On first sign-in, the system links their OID to this record.</p>
+  </section>
+
+  <h3 style="margin-top:16px;">All Users</h3>
+  <table class="table" id="tbl">
+    <thead><tr>
+      <th>Oid</th><th>Name</th><th>Email</th><th>Role</th><th>Actions</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+</main>
+
+<!-- External script only -->
+<script src="/app/users.js" defer></script>
+</body>
+</html>

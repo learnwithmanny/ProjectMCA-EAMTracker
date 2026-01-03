@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>EAM – Assets</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="topnav">
+    <h1>EAM – Assets</h1>
+    <nav>
+      <a href="/app/">Dashboard</a>
+      <a href="/app/assets.html">Assets</a>
+      <a href="/app/users.html">Users</a>
+      <a href="/auth/logout">Logout</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div id="msg" class="hint"></div>
+  <div id="user"></div>
+
+  <section id="createBox" style="display:none;">
+    <h3>Add Asset</h3>
+    <form id="createForm">
+      <label>Asset Tag <input name="AssetTag" required></label>
+      <label>Name <input name="Name" required></label>
+      <label>Category <input name="Category"></label>
+      <label>Owner Email <input name="OwnerEmail"></label>
+      <label>Department <input name="Department"></label>
+      <label>Purchase Date <input type="date" name="PurchaseDate"></label>
+      <label>Warranty Expiry <input type="date" name="WarrantyExpiry"></label>
+      <label>Status
+        <select name="Status">
+          <option>In Use</option><option>In Stock</option><option>Repair</option><option>Retired</option>
+        </select>
+      </label>
+      <div class="actions"><button type="submit" class="btn">Create</button></div>
+    </form>
+  </section>
+
+  <h3 style="margin-top:24px;">All Assets</h3>
+  <table class="table" id="tbl">
+    <thead><tr>
+      <th>AssetTag</th><th>Name</th><th>Category</th><th>Owner</th>
+      <th>Dept</th><th>Purchase</th><th>Warranty</th><th>Status</th><th>Actions</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+</main>
+
+<!-- External script only (no inline JS) -->
+<script src="/app/assets.js" defer></script>
+</body>
+</html>

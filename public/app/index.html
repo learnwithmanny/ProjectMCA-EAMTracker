@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>EAM – Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .hero{display:grid;grid-template-columns: 260px 1fr; gap:16px; align-items:center; margin-bottom:18px;}
+    .hero img{width:260px;height:140px;object-fit:cover;border-radius:12px;border:1px solid #223}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .card{background:#11183a;border:1px solid #223;border-radius:12px;padding:14px}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+    .small{opacity:.85;font-size:.95rem}
+    .w{margin:0}
+  </style>
+</head>
+<body>
+<header>
+  <div class="topnav">
+    <h1>EAM – Dashboard</h1>
+    <nav>
+      <a href="/app/">Dashboard</a>
+      <a href="/app/assets.html">Assets</a>
+      <a href="/app/users.html">Users</a>
+      <a href="/auth/logout">Logout</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero (LPU image + blurb) -->
+  <section class="hero card">
+    <img src="/images/lpu.jpg" alt="LPU University">
+    <div>
+      <h2 class="w">Welcome</h2>
+      <p class="small">
+        This Enterprise Asset Management (EAM) application was developed as part of the
+        MCA (Online) program at Lovely Professional University (LPU). It demonstrates a
+        cloud-based, role-secured solution to manage IT assets, users, and maintenance workflows.
+        The project uses Microsoft Entra ID for authentication and Azure SQL for data.
+      </p>
+      <div class="small mono" id="clock">--</div>
+    </div>
+  </section>
+
+  <!-- Summary cards -->
+  <section class="grid3">
+    <div class="card"><h3>Assets</h3><div id="cAssets">–</div></div>
+    <div class="card"><h3>Due ≤ 30 days</h3><div id="cDue">–</div></div>
+    <div class="card"><h3>Users</h3><div id="cUsers">–</div></div>
+  </section>
+
+  <!-- Recent data -->
+  <section style="margin-top:18px;" class="card">
+    <h3 style="margin-top:0">Recent Assets</h3>
+    <table class="table" id="tblAssets">
+      <thead><tr>
+        <th>AssetTag</th><th>Name</th><th>Category</th><th>Status</th><th>Created</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section style="margin-top:18px;" class="card">
+    <h3 style="margin-top:0">Recent Users</h3>
+    <table class="table" id="tblUsers">
+      <thead><tr>
+        <th>Oid</th><th>Name</th><th>Email</th><th>Role</th><th>Created</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<!-- External JS (CSP-safe) -->
+<script src="/app/index.js" defer></script>
+</body>
+</html>
